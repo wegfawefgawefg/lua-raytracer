@@ -1,0 +1,4 @@
+frame.ppm
+*.ppm
+*.png
+.DS_Store
