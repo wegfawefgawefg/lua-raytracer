@@ -4,6 +4,8 @@ Lua port of `~/Coding/Graphics/python-raytracer` and `~/Coding/Graphics/ruby-ray
 
 This keeps the fair object-style hot path: `src/vec3.lua` is a metatable-backed `Vec3` with operator overloads, and `src/raymarcher.lua` uses it throughout the renderer. The live viewer uses LÖVE, while the benchmark runs as plain Lua so it can be tested with both Lua 5.4 and LuaJIT.
 
+![Lua raytracer screenshot](docs/screenshot.png)
+
 ## Run Live
 
 ```bash
