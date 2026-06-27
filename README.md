@@ -44,6 +44,36 @@ luajit bin/render_ppm.lua
 WIDTH=320 HEIGHT=180 OUTPUT=big.ppm luajit bin/render_ppm.lua
 ```
 
+## Tiny Web Server
+
+Lua webdev is real, but the common production shape is usually OpenResty/Nginx Lua, Kong plugins, Tarantool, or small embedded services. This repo has a tiny LuaSocket server as the small-service version:
+
+```bash
+eval "$(luarocks --lua-version=5.4 path)"
+lua hereserver.lua
+```
+
+Then open:
+
+```text
+http://127.0.0.1:8080/
+http://127.0.0.1:8080/health
+http://127.0.0.1:8080/echo?name=vega
+http://127.0.0.1:8080/color?x=32&y=32&t=0
+```
+
+Useful knobs:
+
+```bash
+HOST=0.0.0.0 PORT=9000 lua hereserver.lua
+```
+
+The dependency is LuaSocket. It is listed in `lua-raytracer-0.1-1.rockspec` and can be installed with:
+
+```bash
+luarocks --lua-version=5.4 --local install luasocket
+```
+
 ## Notes
 
 - `src/vec3.lua` is the operator-overloaded vector class.
